@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="text-center mb-4">
+        <h2 style="color:#0077cc;">Actualizar Pago</h2>
+        <p class="lead">Residente: <strong>{{ residente['nombre'] }}</strong></p>
+        <p>Lote: <strong>{{ residente['lote'] }}</strong></p>
+    </div>
+
+    <!-- Formulario -->
+    <form method="post" action="{{ url_for('actualizar', lote=residente['lote']) }}" class="p-4 border rounded bg-light shadow-sm">
+
+        <div class="mb-3">
+            <label for="mes" class="form-label">Mes Pagado</label>
+            <input type="number" name="mes" id="mes" class="form-control" 
+                   min="1" max="12" value="{{ residente['mes'] }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="ano" class="form-label">Año Pagado</label>
+            <input type="number" name="ano" id="ano" class="form-control" 
+                   min="2000" max="2100" value="{{ residente['ano'] }}" required>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{{ url_for('inicio') }}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

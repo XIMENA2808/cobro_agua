@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center">
+    <h2 class="mb-4">Bienvenido, {{ nombre }}</h2>
+    <p class="lead">Sistema de Gestión de Cobro de Agua</p>
+</div>
+
+<!-- Botones principales -->
+<div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+    <a href="/residentes" class="btn btn-primary btn-lg">Residentes</a>
+    <a href="/importar" class="btn btn-success btn-lg">Importar Excel</a>
+    <a href="/exportar" class="btn btn-warning btn-lg">Exportar Reporte</a>
+    <a href="/generar" class="btn btn-danger btn-lg">Generar Deuda</a>
+</div>
+
+<!-- Botón de logout -->
+<div class="text-center mt-5">
+    <a href="/logout" class="btn btn-outline-secondary">Cerrar sesión</a>
+</div>
+{% endblock %}

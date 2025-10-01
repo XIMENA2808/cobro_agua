@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2 style="color:#0077cc;">Estado de Deuda</h2>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <h4>Residente: <strong>{{ residente['nombre'] }}</strong></h4>
+        <p>Lote: <strong>{{ residente['lote'] }}</strong></p>
+        <p>Pagó hasta: {{ residente['mes'] }}/{{ residente['ano'] }}</p>
+
+        <hr>
+
+        {% if deuda > 0 %}
+            <h5 style="color:red;">Monto a pagar hasta hoy: <strong>S/. {{ deuda }}</strong></h5>
+        {% else %}
+            <h5 style="color:green;">No tiene deudas. Está al día ✅</h5>
+        {% endif %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('inicio') }}" class="btn btn-secondary">Volver</a>
+        <a href="{{ url_for('actualizar', lote=residente['lote']) }}" class="btn btn-primary">Actualizar Pago</a>
+    </div>
+
+</div>
+{% endblock %}
